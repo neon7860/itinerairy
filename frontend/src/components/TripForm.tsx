@@ -46,8 +46,16 @@ export default function TripForm({
     }
 
     async function handleSubmit(e: React.SubmitEvent) {
+        //This function currently doesnt run properly.
+        console.log('Submit run')
         e.preventDefault()
         setErrorMessage('')
+        console.log('Form data:', formData.destination)
+        if (formData.destination == '') {
+            setErrorMessage('Please pick a city from the list.')
+            return
+        }
+
         setIsSubmitting(true)
         try {
             onItineraryLoading(true)
@@ -99,23 +107,32 @@ export default function TripForm({
                                 })
                             }
                         /> */}
-                        <GeoapifyContext
-                            apiKey={import.meta.env.VITE_GEOAPIFY_API_KEY}
+                        <div
+                            onInput={() => {
+                                setFormData({
+                                    ...formData,
+                                    destination: '',
+                                })
+                            }}
                         >
-                            <GeoapifyGeocoderAutocomplete
-                                placeholder="Enter an address"
-                                limit={5}
-                                placeSelect={(feature) => {
-                                    setFormData({
-                                        ...formData,
-                                        destination:
-                                            feature.properties.formatted,
-                                    })
-                                    console.log(feature.properties.city)
-                                }}
-                                type="city"
-                            />
-                        </GeoapifyContext>
+                            <GeoapifyContext
+                                apiKey={import.meta.env.VITE_GEOAPIFY_API_KEY}
+                            >
+                                <GeoapifyGeocoderAutocomplete
+                                    placeholder="Enter an address"
+                                    limit={5}
+                                    placeSelect={(feature) => {
+                                        setFormData({
+                                            ...formData,
+                                            destination:
+                                                feature.properties.formatted,
+                                        })
+                                        console.log(feature.properties.city)
+                                    }}
+                                    type="city"
+                                />
+                            </GeoapifyContext>
+                        </div>
                     </div>
 
                     <div className="grid gap-5 sm:grid-cols-2">
