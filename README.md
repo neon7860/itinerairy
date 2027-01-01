@@ -58,7 +58,23 @@ npm install
 npm run dev
 ```
 
-The development frontend calls the local backend at `http://127.0.0.1:8000`.
+The development frontend calls the API through Vite's `/api` proxy, which forwards to `http://127.0.0.1:8000`.
+
+## Run with Docker
+
+From the repository root, build one image that contains both the React site and the FastAPI API. Pass the Geoapify key at build time, because Vite bakes browser keys into the frontend bundle:
+
+```powershell
+docker build --build-arg VITE_GEOAPIFY_API_KEY="your-geoapify-key" -t itinerairy:local .
+```
+
+Run the container with the backend secrets from your local environment file:
+
+```powershell
+docker run --rm -p 8000:8000 --env-file backend/.env itinerairy:local
+```
+
+Then open `http://127.0.0.1:8000`. Quoted values in `backend/.env` are fine. Do not copy `.env` files into the image.
 
 ## Design palette
 

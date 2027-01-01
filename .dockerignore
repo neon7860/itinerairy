@@ -1,0 +1,11 @@
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.env
+**/node_modules
+**/dist
+.git
+.gitignore
+**/.DS_Store
+learning-notes.md
+docs

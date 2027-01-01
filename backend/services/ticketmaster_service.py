@@ -1,13 +1,13 @@
 from models.trip import TripRequest, TripResponse
 from dotenv import load_dotenv
-import os
 from datetime import datetime, timedelta
 import requests
+from env import get_env
 
 load_dotenv()
 
 def search_events(trip: TripRequest):
-    api_key = os.getenv("TICKETMASTER_DISCOVERY_API_KEY")
+    api_key = get_env("TICKETMASTER_DISCOVERY_API_KEY")
     start_date = datetime.fromisoformat(trip.start_date).date()
     end_date = start_date + timedelta(days=trip.days - 1)
 
@@ -21,5 +21,10 @@ def search_events(trip: TripRequest):
         },
         timeout=10,
     )
-    response.raise_for_status()
+    try:
+        response.raise_for_status()
+    except requests.HTTPError:
+        raise RuntimeError(
+            f"Ticketmaster request failed with status {response.status_code}"
+        ) from None
     return response.json()

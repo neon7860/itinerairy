@@ -1,9 +1,9 @@
 from models.trip import TripRequest, TripResponse
-import os
 from openai import OpenAI
 from dotenv import load_dotenv
 import json
 from fastapi import HTTPException
+from env import get_env
 from services.ticketmaster_service import search_events
 import logging
 
@@ -11,9 +11,9 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
-deployment_name = os.getenv("AZURE_OPENAI_DEPLOYMENT_NAME")
-api_key = os.getenv("AZURE_OPENAI_API_KEY")
+endpoint = get_env("AZURE_OPENAI_ENDPOINT")
+deployment_name = get_env("AZURE_OPENAI_DEPLOYMENT_NAME")
+api_key = get_env("AZURE_OPENAI_API_KEY")
 
 client = OpenAI(
     base_url=endpoint,
